@@ -1,0 +1,16 @@
+# Run from the cloud/ folder: docker compose up -d --build
+# Scale throughput with: docker compose up -d --build --scale worker=4
+# Config lives in cloud/.env (copy cloud/.env.example and fill it in).
+services:
+  worker:
+    build:
+      context: ..
+      dockerfile: cloud/Dockerfile
+    env_file: .env
+    restart: unless-stopped
+    init: true
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"

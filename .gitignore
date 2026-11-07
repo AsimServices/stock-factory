@@ -1,0 +1,57 @@
+node_modules/
+__pycache__/
+*.pyc
+build/
+.tmp/
+.modal/
+remotion-video-creation/renders/**
+!remotion-video-creation/renders/.gitkeep
+components/*
+!components/.gitkeep
+pipeline/*.bak
+pipeline/render_queue.json
+hyperframes-video-creation/*/renders/
+hyperframes-video-creation/*/.hyperframes/artifacts/
+hyperframes-video-creation/*/.thumbnails/
+cloud/.env
+cloud/uploader/inbox/
+remotion-video-creation/src/cloud/videos/
+remotion-video-creation/src/cloud/registry.json
+
+# --- secrets / local credentials (never commit) ---
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+.modal.toml
+*.pem
+*.key
+client_secret*.json
+token.json
+
+# --- rendered output / media ---
+**/renders/
+!remotion-video-creation/renders/.gitkeep
+*.mp4
+*.mov
+*.webm
+
+# --- generated / local state ---
+.venv/
+venv/
+*.log
+.DS_Store
+cloud/uploader/inbox/
+cloud/uploader/inbox/**
+remotion-video-creation/src/cloud/videos/
+remotion-video-creation/src/cloud/registry.json
+remotion-video-creation/out/
+
+# --- personal ledger data (Asim's job history / image URLs); not needed to run the cloud lane ---
+pipeline/jobs.csv
+pipeline/render_queue.json
+accounts/*/Jobs.legacy.csv
+hyperframes-video-creation/*/.hyperframes/
+

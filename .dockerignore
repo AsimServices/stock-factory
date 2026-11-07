@@ -1,0 +1,21 @@
+# Build context filter for cloud/Dockerfile (built with context = repo root).
+# Keeps the heavy local-only folders out of the Docker daemon upload.
+**/node_modules
+**/renders
+**/.git
+**/__pycache__
+**/.hyperframes
+**/.thumbnails
+accounts
+agents
+components
+docs
+hyperframes-video-creation
+metadata
+pipeline
+skills
+remotion-video-creation/out
+remotion-video-creation/build
+cloud/.env
+cloud/uploader/inbox
+*.mp4

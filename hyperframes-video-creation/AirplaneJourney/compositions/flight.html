@@ -1,0 +1,265 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0a1a33;
+    }
+    #fl-stage-clip,
+    #fl-plane-clip {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 3840px;
+      height: 2160px;
+    }
+    #fl-stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 3840px;
+      height: 2160px;
+    }
+    .fl-draw {
+      stroke-dasharray: 1000 2000;
+      stroke-dashoffset: 1020;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    #fl-plane-pos {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1000px;
+      height: 1000px;
+    }
+    #fl-plane-scale,
+    #fl-plane-svg {
+      width: 1000px;
+      height: 1000px;
+      display: block;
+    }
+    #fl-plane-svg .fl-part {
+      stroke: #4fc3f7;
+      stroke-width: 12;
+      fill: #f4f7fb;
+      fill-opacity: 0;
+    }
+    #fl-plane-svg .fl-accent {
+      fill: #4fc3f7;
+    }
+  </style>
+
+  <div id="root" data-composition-id="flight" data-width="3840" data-height="2160">
+    <div id="fl-stage-clip" class="clip" data-start="0" data-duration="20" data-track-index="0">
+      <svg id="fl-stage" viewBox="0 0 3840 2160" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <mask id="fl-route-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="3840" height="2160">
+            <path
+              id="fl-route-reveal"
+              class="fl-draw"
+              d="M 640 1637 C 1200 500, 2640 500, 3200 1637"
+              pathLength="1000"
+              fill="none"
+              stroke="#fff"
+              stroke-width="60"
+            />
+          </mask>
+        </defs>
+
+        <!-- Globe horizon -->
+        <g id="fl-globe" data-layout-allow-overflow>
+          <path
+            id="fl-globe-fill"
+            d="M -12 2160 A 2600 2600 0 0 1 3852 2160 Z"
+            fill="#0f2647"
+            opacity="0"
+          />
+          <path
+            id="fl-globe-rim"
+            class="fl-draw"
+            d="M -12 2160 A 2600 2600 0 0 1 3852 2160"
+            pathLength="1000"
+            fill="none"
+            stroke="#3a6aa8"
+            stroke-width="8"
+          />
+          <g id="fl-grid" fill="none" stroke="#24467a" stroke-width="4">
+            <path class="fl-draw fl-grid-line" d="M 1920 1300 L 1920 2160" pathLength="1000" />
+            <path class="fl-draw fl-grid-line" d="M 1251 2160 A 900 2600 0 0 1 2589 2160" pathLength="1000" />
+            <path class="fl-draw fl-grid-line" d="M 582 2160 A 1800 2600 0 0 1 3258 2160" pathLength="1000" />
+            <path class="fl-draw fl-grid-line" d="M 920 1500 Q 1920 1560 2920 1500" pathLength="1000" />
+            <path class="fl-draw fl-grid-line" d="M 387 1800 Q 1920 1880 3453 1800" pathLength="1000" />
+            <path class="fl-draw fl-grid-line" d="M 44 2100 Q 1920 2190 3796 2100" pathLength="1000" />
+          </g>
+        </g>
+
+        <!-- Clouds: outer group places, inner group drifts -->
+        <g id="fl-clouds" opacity="0" fill="none" stroke="#3a6aa8" stroke-width="7" stroke-linejoin="round">
+          <g transform="translate(860 470) scale(1.3)">
+            <g id="fl-cloud-1"><path d="M 0 100 a 60 60 0 0 1 60 -60 a 90 90 0 0 1 170 -20 a 70 70 0 0 1 120 40 a 50 50 0 0 1 50 40 Z" /></g>
+          </g>
+          <g transform="translate(2480 330) scale(1)">
+            <g id="fl-cloud-2"><path d="M 0 100 a 60 60 0 0 1 60 -60 a 90 90 0 0 1 170 -20 a 70 70 0 0 1 120 40 a 50 50 0 0 1 50 40 Z" /></g>
+          </g>
+          <g transform="translate(1640 1020) scale(0.8)">
+            <g id="fl-cloud-3"><path d="M 0 100 a 60 60 0 0 1 60 -60 a 90 90 0 0 1 170 -20 a 70 70 0 0 1 120 40 a 50 50 0 0 1 50 40 Z" /></g>
+          </g>
+          <g transform="translate(3180 860) scale(1.15)">
+            <g id="fl-cloud-4"><path d="M 0 100 a 60 60 0 0 1 60 -60 a 90 90 0 0 1 170 -20 a 70 70 0 0 1 120 40 a 50 50 0 0 1 50 40 Z" /></g>
+          </g>
+        </g>
+
+        <!-- Route: dashed preview revealed by mask, solid trail follows the plane -->
+        <path
+          id="fl-route-dashed"
+          d="M 640 1637 C 1200 500, 2640 500, 3200 1637"
+          pathLength="1000"
+          fill="none"
+          stroke="#7fa6d6"
+          stroke-width="10"
+          stroke-linecap="round"
+          stroke-dasharray="8 12"
+          mask="url(#fl-route-mask)"
+        />
+        <path
+          id="fl-route-trail"
+          class="fl-draw"
+          d="M 640 1637 C 1200 500, 2640 500, 3200 1637"
+          pathLength="1000"
+          fill="none"
+          stroke="#f4f7fb"
+          stroke-width="10"
+        />
+
+        <!-- Origin marker -->
+        <g id="fl-pin-origin">
+          <circle cx="640" cy="1637" r="62" fill="#0a1a33" stroke="#4fc3f7" stroke-width="10" />
+          <circle cx="640" cy="1637" r="26" fill="#4fc3f7" />
+        </g>
+
+        <!-- Destination pin -->
+        <circle id="fl-ripple" cx="3200" cy="1637" r="60" fill="none" stroke="#ffb547" stroke-width="8" opacity="0" />
+        <g id="fl-pin-dest">
+          <path
+            d="M 3200 1637 C 3170 1590, 3130 1555, 3130 1510 A 70 70 0 1 1 3270 1510 C 3270 1555, 3230 1590, 3200 1637 Z"
+            fill="#ffb547"
+          />
+          <circle cx="3200" cy="1510" r="26" fill="#0a1a33" />
+        </g>
+      </svg>
+    </div>
+
+    <div id="fl-plane-clip" class="clip" data-start="0" data-duration="20" data-track-index="1" data-layout-allow-overflow>
+      <div id="fl-plane-pos">
+        <div id="fl-plane-scale">
+          <svg id="fl-plane-svg" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
+            <!-- Nose points to +x so motion-path autoRotate follows the route -->
+            <path class="fl-part fl-draw fl-stab" d="M 205 452 L 105 300 L 72 300 L 135 452" pathLength="1000" />
+            <path class="fl-part fl-draw fl-stab" d="M 205 548 L 105 700 L 72 700 L 135 548" pathLength="1000" />
+            <rect class="fl-part fl-accent fl-draw fl-engine" x="455" y="268" width="120" height="44" rx="22" pathLength="1000" />
+            <rect class="fl-part fl-accent fl-draw fl-engine" x="455" y="688" width="120" height="44" rx="22" pathLength="1000" />
+            <path class="fl-part fl-draw fl-wing" d="M 610 452 L 330 95 L 272 95 L 430 452" pathLength="1000" />
+            <path class="fl-part fl-draw fl-wing" d="M 610 548 L 330 905 L 272 905 L 430 548" pathLength="1000" />
+            <path
+              id="fl-fuselage"
+              class="fl-part fl-draw"
+              d="M 930 500 C 930 470, 900 455, 860 452 L 160 452 C 120 452, 85 470, 70 500 C 85 530, 120 548, 160 548 L 860 548 C 900 545, 930 530, 930 500 Z"
+              pathLength="1000"
+            />
+            <path id="fl-fin" class="fl-draw" d="M 235 500 L 95 500" pathLength="1000" fill="none" stroke="#4fc3f7" stroke-width="12" />
+            <path id="fl-cockpit" class="fl-draw" d="M 872 472 Q 898 500 872 528" pathLength="1000" fill="none" stroke="#4fc3f7" stroke-width="12" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    gsap.registerPlugin(MotionPathPlugin);
+
+    const ROUTE = "M 640 1637 C 1200 500, 2640 500, 3200 1637";
+    const HEADING_START = -63.8; // tangent of ROUTE at the origin, in degrees
+    const FLIGHT_START = 9.6;
+    const FLIGHT_DURATION = 6.8;
+
+    gsap.set("#fl-plane-pos", { xPercent: -50, yPercent: -50, x: 1920, y: 1080, rotation: 0 });
+    gsap.set("#fl-plane-scale", { scale: 1.4 });
+    gsap.set("#fl-pin-origin", { scale: 0, transformOrigin: "50% 50%" });
+    gsap.set("#fl-pin-dest", { scale: 0, y: -90, transformOrigin: "50% 100%" });
+    gsap.set("#fl-ripple", { scale: 1, transformOrigin: "50% 50%" });
+
+    const tl = gsap.timeline({ paused: true });
+
+    // 1. Airliner outline construction (0 - 4.6 s)
+    tl.fromTo("#fl-fuselage", { strokeDashoffset: 1020 }, { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut" }, 0.2);
+    tl.fromTo(".fl-wing", { strokeDashoffset: 1020 }, { strokeDashoffset: 0, duration: 1.5, ease: "power2.inOut" }, 1.0);
+    tl.fromTo(".fl-stab", { strokeDashoffset: 1020 }, { strokeDashoffset: 0, duration: 1.1, ease: "power2.inOut" }, 2.0);
+    tl.fromTo("#fl-fin", { strokeDashoffset: 1020 }, { strokeDashoffset: 0, duration: 0.8, ease: "power2.out" }, 2.4);
+    tl.fromTo(".fl-engine", { strokeDashoffset: 1020 }, { strokeDashoffset: 0, duration: 1.0, ease: "power2.inOut" }, 2.6);
+    tl.fromTo("#fl-cockpit", { strokeDashoffset: 1020 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 3.4);
+    tl.fromTo(
+      ["#fl-fuselage", ".fl-wing", ".fl-stab", ".fl-engine"],
+      { fillOpacity: 0 },
+      { fillOpacity: 1, duration: 0.7, ease: "power2.out", stagger: 0.08 },
+      3.8,
+    );
+
+    // 2. Plane hands off to the map (5.6 - 7.2 s), globe and clouds arrive
+    tl.fromTo(
+      "#fl-plane-pos",
+      { x: 1920, y: 1080, rotation: 0 },
+      { x: 640, y: 1637, rotation: HEADING_START, duration: 1.6, ease: "power3.inOut" },
+      5.6,
+    );
+    tl.fromTo("#fl-plane-scale", { scale: 1.4 }, { scale: 0.32, duration: 1.6, ease: "power3.inOut" }, 5.6);
+    tl.fromTo("#fl-globe-fill", { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "power2.inOut" }, 5.8);
+    tl.fromTo("#fl-globe-rim", { strokeDashoffset: 1020 }, { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut" }, 5.8);
+    tl.fromTo(".fl-grid-line", { strokeDashoffset: 1020 }, { strokeDashoffset: 0, duration: 1.2, ease: "power2.out", stagger: 0.12 }, 6.3);
+    tl.fromTo("#fl-clouds", { opacity: 0 }, { opacity: 0.6, duration: 1.4, ease: "power2.inOut" }, 6.0);
+    tl.fromTo("#fl-pin-origin", { scale: 0 }, { scale: 1, duration: 0.6, ease: "back.out(1.6)" }, 6.9);
+
+    // 3. Route preview draws, destination pin drops in
+    tl.fromTo("#fl-route-reveal", { strokeDashoffset: 1020 }, { strokeDashoffset: 0, duration: 1.8, ease: "power2.inOut" }, 7.4);
+    tl.fromTo("#fl-pin-dest", { scale: 0, y: -90 }, { scale: 1, y: 0, duration: 0.7, ease: "back.out(1.8)" }, 8.9);
+
+    // 4. Flight along the route with a synced solid trail
+    tl.to(
+      "#fl-plane-pos",
+      {
+        motionPath: { path: ROUTE, autoRotate: true },
+        duration: FLIGHT_DURATION,
+        ease: "power1.inOut",
+      },
+      FLIGHT_START,
+    );
+    tl.fromTo(
+      "#fl-route-trail",
+      { strokeDashoffset: 1020 },
+      { strokeDashoffset: 0, duration: FLIGHT_DURATION, ease: "power1.inOut" },
+      FLIGHT_START,
+    );
+    tl.fromTo("#fl-plane-scale", { scale: 0.32 }, { scale: 0.44, duration: FLIGHT_DURATION / 2, ease: "sine.inOut", immediateRender: false }, FLIGHT_START);
+    tl.fromTo(
+      "#fl-plane-scale",
+      { scale: 0.44 },
+      { scale: 0.3, duration: FLIGHT_DURATION / 2, ease: "sine.inOut", immediateRender: false },
+      FLIGHT_START + FLIGHT_DURATION / 2,
+    );
+
+    // 5. Arrival: plane settles into the pin, one ripple, pin settles
+    tl.fromTo("#fl-plane-scale", { scale: 0.3 }, { scale: 0, duration: 0.5, ease: "power3.in", immediateRender: false }, 16.4);
+    tl.fromTo("#fl-ripple", { scale: 1, opacity: 0.9 }, { scale: 3.2, opacity: 0, duration: 1.3, ease: "power2.out", immediateRender: false }, 16.7);
+    tl.fromTo("#fl-pin-dest", { scale: 1 }, { scale: 1.18, duration: 0.18, ease: "power2.out", immediateRender: false }, 16.75);
+    tl.fromTo("#fl-pin-dest", { scale: 1.18 }, { scale: 1, duration: 0.7, ease: "elastic.out(1, 0.5)", immediateRender: false }, 16.93);
+
+    // Continuous parallax drift across the whole clip
+    tl.fromTo("#fl-cloud-1", { x: 0 }, { x: -260, duration: 20, ease: "none" }, 0);
+    tl.fromTo("#fl-cloud-2", { x: 0 }, { x: -170, duration: 20, ease: "none" }, 0);
+    tl.fromTo("#fl-cloud-3", { x: 0 }, { x: -120, duration: 20, ease: "none" }, 0);
+    tl.fromTo("#fl-cloud-4", { x: 0 }, { x: -220, duration: 20, ease: "none" }, 0);
+
+    window.__timelines["flight"] = tl;
+  </script>
+</template>
